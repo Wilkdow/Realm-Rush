@@ -6,10 +6,38 @@ public class EnemyMover : MonoBehaviour
 {
     [SerializeField] List<Waypoint> path = new List<Waypoint>();
     [SerializeField] [Range(0f, 5f)] float enemySpeed;
+    [SerializeField]
 
-    void Start()
+    Bank bank;
+    Enemy enemyScript;
+
+    void Awake()
     {
+        bank = FindObjectOfType<Bank>();
+        enemyScript = GetComponent<Enemy>();
+    }
+
+    void OnEnable()
+    {
+        FindPath();
+        StartPosition();
         StartCoroutine(FollowPath());
+    }
+
+    void FindPath()
+    {
+        path.Clear();
+        GameObject parent = GameObject.FindGameObjectWithTag("Path");
+
+        foreach (Transform child in parent.transform)
+        {
+            path.Add(child.GetComponent<Waypoint>());
+        }
+    }
+
+    private void StartPosition()
+    {
+        transform.position = path[0].transform.position;
     }
 
     IEnumerator FollowPath()
@@ -29,5 +57,6 @@ public class EnemyMover : MonoBehaviour
                 yield return new WaitForEndOfFrame();
             }
         }
+        enemyScript.EnemyReachesEnd();
     }
 }

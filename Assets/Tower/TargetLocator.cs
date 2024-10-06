@@ -1,26 +1,62 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Net.WebSockets;
 using UnityEngine;
 
 public class TargetLocator : MonoBehaviour
 {
-    Transform target;
-    Transform[] towerHead;
+    [SerializeField] float range = 15f;
 
-    void Start()
-    {
-        target = FindObjectOfType<EnemyMover>().transform;
-        towerHead = GetComponentsInChildren<Transform>();
-    }
+    [SerializeField] Transform towerHead;
+    [SerializeField] ParticleSystem bullets;
+    Transform target;
 
     void Update()
     {
+        FindClosestTarget();
         AimWeapon();
     }
 
-    private void AimWeapon()
+    void FindClosestTarget()
     {
-        towerHead[2].LookAt(target);
+        Enemy[] enemies = FindObjectsOfType<Enemy>();
+        Transform closestTarget = null;
+        float maxDistance = Mathf.Infinity;
+
+        foreach (Enemy enemy in enemies)
+        {
+            float targetDistance = Vector3.Distance(transform.position, enemy.transform.position);
+            
+            if(targetDistance < maxDistance)
+            {
+                closestTarget = enemy.transform;
+                maxDistance = targetDistance;
+            }
+        }
+
+        target = closestTarget;
+    }
+
+    void AimWeapon()
+    {
+        float targetDistance = Vector3.Distance(transform.position, target.transform.position);
+
+        towerHead.LookAt(target);
+
+        if (targetDistance < range)
+        {
+            Attack(true);
+        }
+        else
+        {
+            Attack(false);
+        }
+    }
+
+    void Attack(bool isActive)
+    {
+        var emissionModule = bullets.emission;
+        emissionModule.enabled = isActive;
     }
 }

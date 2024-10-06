@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3049131714819384361}
   - component: {fileID: 882262191110976676}
+  - component: {fileID: 5209156136695877901}
   m_Layer: 0
   m_Name: Ballista
   m_TagString: Untagged
@@ -44,6 +45,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 51955366ffdd0ef4194b40895bb7cc93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  range: 15
+  towerHead: {fileID: 3144582324300694500}
+  bullets: {fileID: 9059167010031649050}
+--- !u!114 &5209156136695877901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3219458064393657486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ee2fd74a023fd2459f6911f464243cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &3238335887223629253

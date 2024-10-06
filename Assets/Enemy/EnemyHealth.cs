@@ -4,7 +4,21 @@ using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    [SerializeField] int health = 5;
+    [SerializeField] int maxHitPoints = 5;
+    [SerializeField] int currentHitPoints = 0;
+    public int CurrentHitPoints { get { return currentHitPoints; } }
+
+    Enemy enemyScript;
+
+    void Awake()
+    {
+        enemyScript = GetComponent<Enemy>();
+    }
+
+    void OnEnable()
+    {
+        currentHitPoints = maxHitPoints;
+    }
 
     void OnParticleCollision(GameObject other)
     {
@@ -13,11 +27,11 @@ public class EnemyHealth : MonoBehaviour
 
     private void ProcessHit()
     {
-        health--;
+        currentHitPoints--;
 
-        if (health <= 0)
+        if (currentHitPoints <= 0)
         {
-            Destroy(gameObject);
+            enemyScript.EnemyDestroy();
         }
     }
 }

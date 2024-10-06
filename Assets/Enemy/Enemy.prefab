@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5147189491374213038}
   - component: {fileID: 4311698853907135207}
   - component: {fileID: 5782589850072077043}
+  - component: {fileID: 2783887061380891483}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -47,15 +48,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bee3727eac420d5439c99130234b0d1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  path:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  path: []
   enemySpeed: 1
+  bank: {fileID: 0}
 --- !u!65 &4311698853907135207
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -89,6 +84,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ec56925704e37a42a278fa7ad67da06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxHitPoints: 5
+  currentHitPoints: 0
+--- !u!114 &2783887061380891483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 651311698831563668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89739ccd5df4864199f17a564c2e4f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyBounty: 10
+  enemyWithdraw: 30
 --- !u!1 &2367777078681756095
 GameObject:
   m_ObjectHideFlags: 0

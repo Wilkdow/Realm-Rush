@@ -2,25 +2,58 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using Unity.VisualScripting;
 
 [ExecuteAlways]
 public class CoordinateLabeler : MonoBehaviour
 {
-    TextMeshPro label;
+    [SerializeField] Color defaultColor = Color.white;
+    [SerializeField] Color blockedColor = Color.gray;
+
     Vector2Int coordinates = new Vector2Int();
+
+    TextMeshPro label;
+    Waypoint waypoint;
 
     void Awake()
     {
         label = GetComponent<TextMeshPro>();
+        waypoint = GetComponentInParent<Waypoint>();
+
+        label.enabled = false;
+
         DisplayCoordinates();
     }
 
     void Update()
     {
-        if(!Application.isPlaying)
+        ToogleLabels();
+
+        if (!Application.isPlaying)
         {
             DisplayCoordinates();
             UpdateObjectName();
+        }
+        ChangeLabelColor();
+    }
+
+    void ToogleLabels()
+    {
+        if (Input.GetKeyDown(KeyCode.M))
+        {
+            label.enabled = !label.IsActive();
+        }
+    }
+
+    void ChangeLabelColor()
+    {
+        if (waypoint.IsPlaceable)
+        {
+            label.color = defaultColor;
+        }
+        else
+        {
+            label.color = blockedColor;
         }
     }
 
