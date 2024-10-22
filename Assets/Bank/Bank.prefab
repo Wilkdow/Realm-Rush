@@ -44,3 +44,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab54724c1ea31ff4895415d83cab2478, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startingCurrency: 100
+  currency: 0

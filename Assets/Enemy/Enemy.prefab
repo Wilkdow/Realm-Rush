@@ -50,7 +50,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   path: []
   enemySpeed: 1
-  bank: {fileID: 0}
 --- !u!65 &4311698853907135207
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -84,7 +83,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ec56925704e37a42a278fa7ad67da06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHitPoints: 5
+  maxHitIncreasePoints: 15
+  difficultyRamp: 2
+  maxHitPoints: 3
   currentHitPoints: 0
 --- !u!114 &2783887061380891483
 MonoBehaviour:
@@ -99,7 +100,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyBounty: 10
-  enemyWithdraw: 30
+  enemyWithdraw: 50
 --- !u!1 &2367777078681756095
 GameObject:
   m_ObjectHideFlags: 0

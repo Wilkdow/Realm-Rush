@@ -20,7 +20,7 @@ public class TargetLocator : MonoBehaviour
 
     void FindClosestTarget()
     {
-        Enemy[] enemies = FindObjectsOfType<Enemy>();
+        Enemy[] enemies = FindObjectsOfType<Enemy>(true);
         Transform closestTarget = null;
         float maxDistance = Mathf.Infinity;
 

@@ -6,7 +6,6 @@ public class EnemyMover : MonoBehaviour
 {
     [SerializeField] List<Waypoint> path = new List<Waypoint>();
     [SerializeField] [Range(0f, 5f)] float enemySpeed;
-    [SerializeField]
 
     Bank bank;
     Enemy enemyScript;
@@ -31,7 +30,12 @@ public class EnemyMover : MonoBehaviour
 
         foreach (Transform child in parent.transform)
         {
-            path.Add(child.GetComponent<Waypoint>());
+            Waypoint waypoint = child.GetComponent<Waypoint>();
+
+            if (waypoint != null)
+            {            
+                path.Add(waypoint);
+            }
         }
     }
 

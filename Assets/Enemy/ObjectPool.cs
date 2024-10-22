@@ -5,8 +5,8 @@ using UnityEngine;
 
 public class ObjectPool : MonoBehaviour
 {
-    [SerializeField] float waitSpawn = 2f;
-    [SerializeField] int poolSize = 5;
+    [SerializeField] [Range(0.5f, 30f)] float waitSpawn = 2f;
+    [SerializeField] [Range(0f, 50f)] int poolSize = 5;
 
     [SerializeField] GameObject enemyPrefab;
     GameObject[] pool;

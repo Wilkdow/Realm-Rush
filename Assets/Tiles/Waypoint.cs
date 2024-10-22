@@ -5,12 +5,13 @@ using UnityEngine;
 
 public class Waypoint : MonoBehaviour
 {
-    [SerializeField] GameObject towerPrefab;
+    [SerializeField] Turret turret;
     GameObject parentTower;
 
     Bank bank;
 
     [SerializeField] bool isPlaceable;
+    [SerializeField] bool isTurretPlaced = false;
     public bool IsPlaceable { get { return isPlaceable; } }
 
 
@@ -22,13 +23,25 @@ public class Waypoint : MonoBehaviour
 
     void OnMouseDown()
     {
-        if (bank.Currency <= 0) { return; }
         if (isPlaceable)
         {
-            GameObject tower = Instantiate(towerPrefab, transform.position, Quaternion.identity);
-            tower.transform.parent = parentTower.transform;
+            bool isPlaced = turret.PlaceTower(turret, transform.position, parentTower, bank.Currency);
 
-            isPlaceable = false;
+            isPlaceable = !isPlaced;
+            StartCoroutine(TurretPlaced(true));
+        }            
+        if (isTurretPlaced)
+        {
+            bool isPlaced = turret.DestroyTower();
+
+            isPlaceable = isPlaced;
+            StartCoroutine(TurretPlaced(false));
         }
+    }
+
+    IEnumerator TurretPlaced(bool tf)
+    {
+        yield return new WaitForSeconds(1f);
+        isTurretPlaced = tf;
     }
 }
