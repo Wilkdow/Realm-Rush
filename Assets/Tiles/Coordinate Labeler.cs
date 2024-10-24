@@ -17,12 +17,12 @@ public class CoordinateLabeler : MonoBehaviour
     Vector2Int coordinates = new Vector2Int();
 
     TextMeshPro label;
-    GridManager grid;
+    GridManager gridManager;
 
     void Awake()
     {
         label = GetComponent<TextMeshPro>();
-        grid = FindObjectOfType<GridManager>();
+        gridManager = FindObjectOfType<GridManager>();
 
         label.enabled = false;
 
@@ -52,9 +52,9 @@ public class CoordinateLabeler : MonoBehaviour
 
     void ChangeLabelColor()
     {
-        if (grid == null) { return; }
+        if (gridManager == null) { return; }
 
-        Node node = grid.GetNode(coordinates);
+        Node node = gridManager.GetNode(coordinates);
 
         if (node == null) { return; }
 
@@ -78,8 +78,10 @@ public class CoordinateLabeler : MonoBehaviour
 
     void DisplayCoordinates()
     {
-        coordinates.x = Mathf.RoundToInt(transform.parent.position.x / UnityEditor.EditorSnapSettings.move.x);
-        coordinates.y = Mathf.RoundToInt(transform.parent.position.z / UnityEditor.EditorSnapSettings.move.x);
+        if(gridManager == null) { return; }
+
+        coordinates.x = Mathf.RoundToInt(transform.parent.position.x / gridManager.UnityGridSize);
+        coordinates.y = Mathf.RoundToInt(transform.parent.position.z / gridManager.UnityGridSize);
 
         label.text = coordinates.x + "," + coordinates.y;
     }

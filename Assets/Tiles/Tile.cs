@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-public class Waypoint : MonoBehaviour
+public class Tile : MonoBehaviour
 {
     [SerializeField] Turret turret;
     GameObject parentTower;
@@ -14,21 +14,41 @@ public class Waypoint : MonoBehaviour
     [SerializeField] bool isTurretPlaced = false;
     public bool IsPlaceable { get { return isPlaceable; } }
 
+    GridManager gridManager;
+    PathFinder pathFinder;
+    Vector2Int coordinates = new Vector2Int();
+
+    void Awake()
+    {
+        gridManager = FindObjectOfType<GridManager>();
+        parentTower = GameObject.Find("Towers");
+        bank = FindObjectOfType<Bank>();
+        pathFinder = FindObjectOfType<PathFinder>();
+    }
 
     void Start()
     {
-        parentTower = GameObject.Find("Towers");
-        bank = FindObjectOfType<Bank>();
+        if (gridManager != null)
+        {
+            coordinates = gridManager.GetCoordsFromPos(transform.position);
+
+            if(!isPlaceable)
+            {
+                gridManager.BlockNode(coordinates);
+            }
+        }
     }
 
     void OnMouseDown()
     {
-        if (isPlaceable)
+        if (gridManager.GetNode(coordinates).isWalkable && !pathFinder.WillBlockPath(coordinates))
         {
             bool isPlaced = turret.PlaceTower(turret, transform.position, parentTower, bank.Currency);
 
             isPlaceable = !isPlaced;
+            if(!isPlaced) { return; }
             StartCoroutine(TurretPlaced(true));
+            gridManager.BlockNode(coordinates);
         }            
         if (isTurretPlaced)
         {
@@ -36,6 +56,7 @@ public class Waypoint : MonoBehaviour
 
             isPlaceable = isPlaced;
             StartCoroutine(TurretPlaced(false));
+            gridManager.UnblockNode(coordinates);
         }
     }
 
