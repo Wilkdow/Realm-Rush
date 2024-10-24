@@ -10,17 +10,19 @@ using Unity.VisualScripting;
 public class CoordinateLabeler : MonoBehaviour
 {
     [SerializeField] Color defaultColor = Color.white;
+    [SerializeField] Color exploredColor = Color.yellow;
+    [SerializeField] Color pathColor = new Color(1f, 0.5f, 0f); //orange color
     [SerializeField] Color blockedColor = Color.gray;
 
     Vector2Int coordinates = new Vector2Int();
 
     TextMeshPro label;
-    Waypoint waypoint;
+    GridManager grid;
 
     void Awake()
     {
         label = GetComponent<TextMeshPro>();
-        waypoint = GetComponentInParent<Waypoint>();
+        grid = FindObjectOfType<GridManager>();
 
         label.enabled = false;
 
@@ -37,6 +39,7 @@ public class CoordinateLabeler : MonoBehaviour
 
         ToogleLabels();
         ChangeLabelColor();
+        label.enabled = true;
     }
 
     void ToogleLabels()
@@ -49,13 +52,27 @@ public class CoordinateLabeler : MonoBehaviour
 
     void ChangeLabelColor()
     {
-        if (waypoint.IsPlaceable)
+        if (grid == null) { return; }
+
+        Node node = grid.GetNode(coordinates);
+
+        if (node == null) { return; }
+
+        if (!node.isWalkable)
         {
-            label.color = defaultColor;
+            label.color = blockedColor;
+        }
+        else if (node.isPath)
+        {
+            label.color = pathColor;
+        }
+        else if (node.isExplored)
+        {
+            label.color = exploredColor;
         }
         else
         {
-            label.color = blockedColor;
+            label.color = defaultColor;
         }
     }
 
