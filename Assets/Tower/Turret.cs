@@ -16,7 +16,7 @@ public class Turret : MonoBehaviour
         StartCoroutine(Build());
     }
 
-    public bool PlaceTower(Turret turret, Vector3 pos, GameObject parent, int currency)
+    public bool PlaceTower(GameObject turret, Vector3 pos, GameObject parent, int currency)
     {
         bank = FindObjectOfType<Bank>();
 
@@ -26,7 +26,7 @@ public class Turret : MonoBehaviour
         int futureCurrency = currency - turretPrice;
         if (currency > 0 && futureCurrency >= 0)
         {        
-            tower = Instantiate(turret.gameObject, pos, Quaternion.identity);
+            tower = Instantiate(turret, pos, Quaternion.identity);
             tower.transform.parent = parent.transform;
 
             bank.Withdraw(turretPrice);

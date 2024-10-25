@@ -1,12 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class Tile : MonoBehaviour
 {
     [SerializeField] Turret turret;
+    [SerializeField] Turret turret2;
     GameObject parentTower;
 
     Bank bank;
@@ -15,6 +17,7 @@ public class Tile : MonoBehaviour
     public bool IsPlaceable { get { return isPlaceable; } }
     [SerializeField] bool isTurretPlaced = false;
 
+    ButtonManager buttonManager;
     GridManager gridManager;
     PathFinder pathFinder;
     Vector2Int coordinates = new Vector2Int();
@@ -25,6 +28,7 @@ public class Tile : MonoBehaviour
         parentTower = GameObject.Find("Towers");
         bank = FindObjectOfType<Bank>();
         pathFinder = FindObjectOfType<PathFinder>();
+        buttonManager = FindObjectOfType<ButtonManager>();
     }
 
     void Start()
@@ -33,7 +37,7 @@ public class Tile : MonoBehaviour
         {
             coordinates = gridManager.GetCoordsFromPos(transform.position);
 
-            if(!isPlaceable)
+            if (!isPlaceable)
             {
                 gridManager.BlockNode(coordinates);
             }
@@ -44,27 +48,54 @@ public class Tile : MonoBehaviour
     {
         if (!isTurretPlaced && gridManager != null)
         {
-            if (gridManager.GetNode(coordinates).isWalkable && !pathFinder.WillBlockPath(coordinates))
+            switch (buttonManager.WhichTurret)
             {
-                bool wasPlaced = turret.PlaceTower(turret, transform.position, parentTower, bank.Currency);
+                case 0:
+                    PlaceTowerAndBlockNode(turret);
+                    break;
 
-                isPlaceable = !wasPlaced;
-                if (wasPlaced)
-                {
-                    StartCoroutine(TurretPlaced(true));
-                    gridManager.BlockNode(coordinates);
-                    pathFinder.NotifyRecibers();
-                }
+                case 1:
+                    PlaceTowerAndBlockNode(turret2);
+                    break;
             }
         }
         else
         {
-            turret.DestroyTower();
+            switch (buttonManager.WhichTurret)
+            {
+                case 0:
+                    DestroyTurretAndBlockNode(turret);
+                    break;
+                case 1:
+                    DestroyTurretAndBlockNode(turret2);
+                    break;
+            }
+        }
+    }
 
-            isPlaceable = true;
-            StartCoroutine(TurretPlaced(false));
-            gridManager.UnblockNode(coordinates);
-            pathFinder.NotifyRecibers();
+    private void DestroyTurretAndBlockNode(Turret tower)
+    {
+        tower.DestroyTower();
+
+        isPlaceable = true;
+        StartCoroutine(TurretPlaced(false));
+        gridManager.UnblockNode(coordinates);
+        pathFinder.NotifyRecibers();
+    }
+
+    private void PlaceTowerAndBlockNode(Turret tower)
+    {
+        if (gridManager.GetNode(coordinates).isWalkable && !pathFinder.WillBlockPath(coordinates))
+        {
+            bool wasPlaced = tower.PlaceTower(tower.gameObject, transform.position, parentTower, bank.Currency);
+
+            isPlaceable = !wasPlaced;
+            if (wasPlaced)
+            {
+                StartCoroutine(TurretPlaced(true));
+                gridManager.BlockNode(coordinates);
+                pathFinder.NotifyRecibers();
+            }
         }
     }
 
