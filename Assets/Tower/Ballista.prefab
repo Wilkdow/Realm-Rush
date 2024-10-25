@@ -63,6 +63,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   turretPrice: 50
+  buildDelay: 0.8
 --- !u!1 &3238335887223629253
 GameObject:
   m_ObjectHideFlags: 0
@@ -113,7 +114,7 @@ ParticleSystem:
   emitterVelocityMode: 1
   looping: 1
   prewarm: 0
-  playOnAwake: 0
+  playOnAwake: 1
   useUnscaledTime: 0
   autoRandomSeed: 1
   startDelay:

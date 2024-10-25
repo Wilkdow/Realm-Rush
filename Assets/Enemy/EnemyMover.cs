@@ -4,52 +4,57 @@ using UnityEngine;
 
 public class EnemyMover : MonoBehaviour
 {
-    [SerializeField] List<Waypoint> path = new List<Waypoint>();
     [SerializeField] [Range(0f, 5f)] float enemySpeed;
 
-    Bank bank;
-    Enemy enemyScript;
+    List<Node> path = new List<Node>();
 
-    void Awake()
-    {
-        bank = FindObjectOfType<Bank>();
-        enemyScript = GetComponent<Enemy>();
-    }
+    Enemy enemyScript;
+    GridManager gridManager;
+    PathFinder pathFinder;
 
     void OnEnable()
     {
-        FindPath();
         StartPosition();
-        StartCoroutine(FollowPath());
+        RecalculatePath(true);
     }
 
-    void FindPath()
+    void Awake()
     {
-        path.Clear();
-        GameObject parent = GameObject.FindGameObjectWithTag("Path");
+        enemyScript = GetComponent<Enemy>();
+        gridManager = FindObjectOfType<GridManager>();
+        pathFinder = FindObjectOfType<PathFinder>();
+    }
 
-        foreach (Transform child in parent.transform)
+    void RecalculatePath(bool resetPath)
+    {
+        Vector2Int coordinates = new Vector2Int();
+
+        if(resetPath)
         {
-            Waypoint waypoint = child.GetComponent<Waypoint>();
-
-            if (waypoint != null)
-            {            
-                path.Add(waypoint);
-            }
+            coordinates = pathFinder.StartCoords;
         }
+        else
+        {
+            coordinates = gridManager.GetCoordsFromPos(transform.position);
+        }
+
+        StopAllCoroutines();
+        path.Clear();
+        path = pathFinder.GetNewPath(coordinates);
+        StartCoroutine(FollowPath());
     }
 
     private void StartPosition()
     {
-        transform.position = path[0].transform.position;
+        transform.position = gridManager.GetPosFromCoords(pathFinder.StartCoords);
     }
 
     IEnumerator FollowPath()
     {
-        foreach (Waypoint waypoint in path)
+        for(int i = 1; i < path.Count; i++)
         {
             Vector3 startPos = transform.position;
-            Vector3 endPos = waypoint.transform.position;
+            Vector3 endPos = gridManager.GetPosFromCoords(path[i].coordinates);
             float travelPercent = 0f;
 
             transform.LookAt(endPos);

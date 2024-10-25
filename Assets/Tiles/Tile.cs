@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Tile : MonoBehaviour
 {
@@ -11,8 +12,8 @@ public class Tile : MonoBehaviour
     Bank bank;
 
     [SerializeField] bool isPlaceable;
-    [SerializeField] bool isTurretPlaced = false;
     public bool IsPlaceable { get { return isPlaceable; } }
+    [SerializeField] bool isTurretPlaced = false;
 
     GridManager gridManager;
     PathFinder pathFinder;
@@ -41,22 +42,29 @@ public class Tile : MonoBehaviour
 
     void OnMouseDown()
     {
-        if (gridManager.GetNode(coordinates).isWalkable && !pathFinder.WillBlockPath(coordinates))
+        if (!isTurretPlaced && gridManager != null)
         {
-            bool isPlaced = turret.PlaceTower(turret, transform.position, parentTower, bank.Currency);
+            if (gridManager.GetNode(coordinates).isWalkable && !pathFinder.WillBlockPath(coordinates))
+            {
+                bool wasPlaced = turret.PlaceTower(turret, transform.position, parentTower, bank.Currency);
 
-            isPlaceable = !isPlaced;
-            if(!isPlaced) { return; }
-            StartCoroutine(TurretPlaced(true));
-            gridManager.BlockNode(coordinates);
-        }            
-        if (isTurretPlaced)
+                isPlaceable = !wasPlaced;
+                if (wasPlaced)
+                {
+                    StartCoroutine(TurretPlaced(true));
+                    gridManager.BlockNode(coordinates);
+                    pathFinder.NotifyRecibers();
+                }
+            }
+        }
+        else
         {
-            bool isPlaced = turret.DestroyTower();
+            turret.DestroyTower();
 
-            isPlaceable = isPlaced;
+            isPlaceable = true;
             StartCoroutine(TurretPlaced(false));
             gridManager.UnblockNode(coordinates);
+            pathFinder.NotifyRecibers();
         }
     }
 

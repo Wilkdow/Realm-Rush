@@ -6,7 +6,9 @@ using UnityEngine;
 public class PathFinder : MonoBehaviour
 {
     [SerializeField] Vector2Int startCoords;
+    public Vector2Int StartCoords { get { return startCoords; } }
     [SerializeField] Vector2Int endCoords;
+    public Vector2Int EndCoords { get { return endCoords; } }
 
     Node startNode;
     Node endNode;
@@ -25,21 +27,25 @@ public class PathFinder : MonoBehaviour
         if (gridManager != null)
         {
             grid = gridManager.Grid;
+            startNode = grid[startCoords];
+            endNode = grid[endCoords];
         }
     }
 
     void Start()
     {
-        startNode = gridManager.Grid[startCoords];
-        endNode = gridManager.Grid[endCoords];
-
         GetNewPath();
     }
 
     public List<Node> GetNewPath()
     {
+        return GetNewPath(startCoords);
+    }
+    
+    public List<Node> GetNewPath(Vector2Int coordinates)
+    {
         gridManager.ResetNodes();
-        BreadthFirstSearch();
+        BreadthFirstSearch(coordinates);
         return BuildPath();
     }
 
@@ -68,15 +74,18 @@ public class PathFinder : MonoBehaviour
         }
     }
 
-    void BreadthFirstSearch()
+    void BreadthFirstSearch(Vector2Int coordinates)
     {
+        startNode.isWalkable = true;
+        endNode.isWalkable = true;
+
         frontier.Clear();
         reached.Clear();
         
         bool isRunning = true;
 
-        frontier.Enqueue(startNode);
-        reached.Add(startCoords, startNode);
+        frontier.Enqueue(grid[coordinates]);
+        reached.Add(coordinates, grid[coordinates]);
 
         while(frontier.Count > 0 && isRunning)
         {
@@ -127,5 +136,9 @@ public class PathFinder : MonoBehaviour
         }
 
         return false;
+    }
+    public void NotifyRecibers()
+    {
+        BroadcastMessage("RecalculatePath", false, SendMessageOptions.DontRequireReceiver);
     }
 }
